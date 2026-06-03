@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BDOS Interactive Demo</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#0b0f14;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+}
+
+#card {
+  width:600px;
+  padding:30px;
+  background:#111722;
+  border-radius:12px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+  text-align:center;
+}
+
+h2 { margin-top:0; }
+
+p {
+  color:rgba(255,255,255,0.7);
+  line-height:1.6;
+}
+
+button {
+  margin-top:20px;
+  padding:12px 24px;
+  border:none;
+  border-radius:6px;
+  background:#c9a84c;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.progress {
+  margin-top:20px;
+  font-size:12px;
+  color:rgba(255,255,255,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div id="card">
+  <h2 id="title"></h2>
+  <p id="content"></p>
+  <button onclick="next()">Next</button>
+  <div class="progress" id="progress"></div>
+</div>
+
+<script>
+const steps = [
+{
+title:"Welcome to BDOS",
+content:"This interactive demo shows you how to navigate the platform and get started quickly."
+},
+{
+title:"Sidebar",
+content:"Use the left-hand menu to move between Home, Modules, CRM Simulator and Dashboard."
+},
+{
+title:"Modules",
+content:"Start with Module 1. Work through each module in order to build your capability step by step."
+},
+{
+title:"Learn, Quiz, Audio",
+content:"Each module includes learning content, a quiz, and an optional audio version."
+},
+{
+title:"CRM Simulator",
+content:"Practice real business development scenarios, make decisions, and get instant feedback."
+},
+{
+title:"What You Get",
+content:"By the end, you don’t just learn. You build pipeline, progress opportunities and close deals."
+},
+{
+title:"You're Ready",
+content:"Start with Module 1 and follow the sequence. Everything builds from there."
+}
+];
+
+let i = 0;
+
+function render() {
+  document.getElementById("title").innerText = steps[i].title;
+  document.getElementById("content").innerText = steps[i].content;
+  document.getElementById("progress").innerText = (i+1) + " / " + steps.length;
+}
+
+function next() {
+  i++;
+  if(i >= steps.length) i = 0;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
