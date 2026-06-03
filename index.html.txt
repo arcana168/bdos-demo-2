@@ -84,7 +84,7 @@ content:"Practice real business development scenarios, make decisions, and get i
 },
 {
 title:"What You Get",
-content:"By the end, you don’t just learn. You build pipeline, progress opportunities and close deals."
+content:"By the end, you don't just learn. You build pipeline, progress opportunities and close deals."
 },
 {
 title:"You're Ready",
